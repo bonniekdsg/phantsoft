@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phantsoft - Engenharia de Inovação</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Animações Integradas */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), 
+                        transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+        .delay-500 { transition-delay: 500ms; }
+        
+        @keyframes subtle-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: subtle-float 6s ease-in-out infinite;
+        }
+
+        /* Animações dos UIs Mockups */
+        @keyframes shimmer {
+            100% { transform: translateX(100%); }
+        }
+        @keyframes slide {
+            0% { left: 0; opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { left: 100%; opacity: 0; }
+        }
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+        @keyframes data-flow {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Padrão de Grade (Grid Pattern) para a Bento Box */
+        .bg-grid-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        iconify-icon {
+            display: inline-block;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="bg-black text-slate-300 min-h-screen relative overflow-x-hidden antialiased selection:bg-purple-500/30 selection:text-white">
+
+    <!-- Hero & Header Wrapper for Video Background -->
+    <div class="relative w-full min-h-screen flex flex-col overflow-hidden">
+        <!-- Background Video & Overlays -->
+        <div class="absolute inset-0 z-0 pointer-events-none">
+            <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-screen">
+                <source src="https://video.wixstatic.com/video/c96204_95f6d3e468f74c5ab905874937571190/1080p/mp4/file.mp4" type="video/mp4">
+            </video>
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/50 to-black"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.8)_100%)]"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[30rem] h-[30rem] md:w-[50rem] md:h-[50rem] bg-purple-600/20 rounded-full blur-[100px] md:blur-[150px] pointer-events-none"></div>
+        </div>
+
+        <!-- Navigation -->
+        <header class="relative z-20 w-full max-w-7xl mx-auto px-6 py-6 flex items-center justify-between border-b border-white/5 reveal is-visible">
+            <!-- Logo -->
+            <div class="flex items-center cursor-pointer group">
+                <img src="assets/logo_phant.svg" alt="Phantsoft" class="h-8 w-auto group-hover:drop-shadow-[0_0_15px_rgba(168,85,247,0.5)] transition-all duration-300">
+            </div>
+
+            <!-- Desktop Links -->
+            <nav class="hidden md:flex items-center gap-8 bg-white/5 px-6 py-2 rounded-full border border-white/5 backdrop-blur-md shadow-[0_0_15px_rgba(168,85,247,0.03)]">
+                <a href="#inicio" class="text-base font-light text-slate-400 hover:text-purple-400 transition-colors duration-300">Início</a>
+                <a href="#recursos" class="text-base font-light text-slate-400 hover:text-purple-400 transition-colors duration-300">Produtos</a>
+                <a href="#servicos" class="text-base font-light text-slate-400 hover:text-purple-400 transition-colors duration-300">Soluções</a>
+                <a href="#rodape" class="text-base font-light text-slate-400 hover:text-purple-400 transition-colors duration-300">Sobre</a>
+            </nav>
+
+            <!-- CTA Button Desktop -->
+            <div class="hidden md:flex items-center gap-4">
+                <a href="#contato" class="inline-block px-5 py-2.5 rounded-full text-base font-normal text-black bg-white hover:bg-purple-400 hover:text-black hover:shadow-[0_0_20px_rgba(168,85,247,0.6)] transition-all duration-300">
+                    Agendar Demonstração
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden text-slate-400 hover:text-purple-400 transition-colors duration-300">
+                <iconify-icon icon="solar:hamburger-menu-linear" class="text-2xl"></iconify-icon>
+            </button>
+        </header>
+
+        <!-- Hero Section -->
+        <main id="inicio" class="relative z-10 flex-grow flex flex-col items-center justify-center max-w-5xl mx-auto px-6 py-20 text-center">
+            
+            <div class="reveal delay-100 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8 backdrop-blur-md shadow-[0_0_15px_rgba(168,85,247,0.05)] hover:bg-purple-400/10 hover:border-purple-400/50 hover:shadow-[0_0_25px_rgba(168,85,247,0.2)] transition-all duration-300 cursor-pointer group">
+                <span class="text-sm font-light text-slate-300 group-hover:text-purple-400 transition-colors duration-300">Conheça a plataforma Phantsoft</span>
+                <iconify-icon icon="solar:arrow-right-linear" class="text-base text-slate-400 group-hover:translate-x-1 group-hover:text-purple-400 transition-all duration-300"></iconify-icon>
+            </div>
+
+            <h1 class="reveal delay-200 text-5xl md:text-7xl font-normal tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-purple-400 leading-[1.1] mb-6 drop-shadow-[0_0_30px_rgba(168,85,247,0.3)]">
+                Tecnologia que simplifica.<br />
+                Resultados que aparecem.
+            </h1>
+
+            <p class="reveal delay-300 text-xl md:text-2xl text-slate-400 font-light leading-relaxed mb-10 max-w-3xl mx-auto">
+                Criamos sistemas inteligentes para empresas que querem crescer sem depender de planilhas, retrabalho e processos manuais.
+            </p>
+
+            <div class="reveal delay-400 flex flex-col sm:flex-row items-center justify-center w-full sm:w-auto relative z-20 mx-auto">
+                <a href="#recursos" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white/5 text-white text-lg font-light border border-white/10 hover:border-purple-400 hover:text-purple-400 hover:bg-purple-400/10 hover:shadow-[0_0_25px_rgba(168,85,247,0.2)] backdrop-blur-sm transition-all duration-300 flex items-center justify-center gap-2">
+                    Conhecer Soluções
+                </a>
+            </div>
+        </main>
+
+        <div class="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-black to-transparent z-10 pointer-events-none"></div>
+    </div>
+
+    <!-- Trusted By Section -->
+    <section class="relative z-10 py-12 border-b border-white/5 bg-black">
+        <div class="max-w-7xl mx-auto px-6 text-center reveal">
+            <p class="text-sm font-light text-slate-500 uppercase tracking-widest mb-8 drop-shadow-[0_0_10px_rgba(168,85,247,0.1)]">EMPRESAS QUE CONFIAM NA PHANTSOFT</p>
+            <div class="flex flex-wrap items-center justify-center gap-12 md:gap-24">
+                <img src="assets/logo_phant.svg" alt="Phantsoft" class="h-8 w-auto brightness-0 invert opacity-50 hover:brightness-100 hover:invert-0 hover:opacity-100 hover:drop-shadow-[0_0_15px_rgba(168,85,247,0.5)] transition-all duration-300">
+                <img src="assets/logo_phant.svg" alt="Phantsoft" class="h-8 w-auto brightness-0 invert opacity-50 hover:brightness-100 hover:invert-0 hover:opacity-100 hover:drop-shadow-[0_0_15px_rgba(168,85,247,0.5)] transition-all duration-300">
+                <img src="assets/logo_phant.svg" alt="Phantsoft" class="h-8 w-auto brightness-0 invert opacity-50 hover:brightness-100 hover:invert-0 hover:opacity-100 hover:drop-shadow-[0_0_15px_rgba(168,85,247,0.5)] transition-all duration-300">
+                <img src="assets/logo_phant.svg" alt="Phantsoft" class="h-8 w-auto brightness-0 invert opacity-50 hover:brightness-100 hover:invert-0 hover:opacity-100 hover:drop-shadow-[0_0_15px_rgba(168,85,247,0.5)] transition-all duration-300">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features / Bento Grid (O QUE FAZEMOS) -->
+    <section id="recursos" class="relative z-10 py-32 bg-black overflow-hidden">
+        <div class="absolute top-20 -left-64 w-[40rem] h-[40rem] bg-purple-600/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+        <div class="absolute bottom-20 -right-64 w-[40rem] h-[40rem] bg-purple-600/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-20 reveal">
+                <p class="text-sm font-normal text-slate-500 uppercase tracking-widest mb-4 drop-shadow-[0_0_10px_rgba(168,85,247,0.1)]">O que fazemos</p>
+                <h2 class="text-3xl md:text-4xl font-normal tracking-tight text-white mb-4 drop-shadow-[0_0_20px_rgba(168,85,247,0.2)]">Soluções que funcionam no dia a dia</h2>
+                <p class="text-xl text-slate-400 font-light leading-relaxed">Não vendemos tecnologia por tecnologia. Cada produto resolve um problema real que trava o crescimento da sua empresa.</p>
+            </div>
+
+            <!-- Bento Grid Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- Card 1: Automação de Processos (Largo) -->
+                <div class="reveal delay-100 lg:col-span-2 rounded-2xl bg-[#0A0A0A] border border-white/5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] hover:bg-[#0F0F12] hover:border-purple-400/30 hover:shadow-[0_0_40px_rgba(168,85,247,0.1)] transition-all duration-500 group relative overflow-hidden flex flex-col md:flex-row min-h-[20rem]">
+                    <div class="absolute inset-0 bg-gradient-to-br from-purple-500/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none z-0"></div>
+                    
+                    <!-- Content Area -->
+                    <div class="p-8 relative z-10 flex flex-col justify-center w-full md:w-1/2">
+                        <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 group-hover:border-purple-400/50 group-hover:text-purple-400 transition-colors duration-300 shadow-sm">
+                            <iconify-icon icon="solar:bolt-linear" class="text-xl text-slate-300 group-hover:text-purple-400"></iconify-icon>
+                        </div>
+                        <h3 class="text-2xl font-normal tracking-tight text-white mb-3 group-hover:text-purple-300 transition-colors duration-300">Automação de Processos</h3>
+                        <p class="text-base text-slate-400 font-light leading-relaxed">Tarefas repetitivas consomem tempo e geram erros. Nossos sistemas automatizam rotinas operacionais complexas para que sua equipe foque no que realmente importa.</p>
+                    </div>
+
+                    <!-- Graphic Area -->
+                    <div class="w-full md:w-1/2 bg-grid-pattern relative border-t md:border-t-0 md:border-l border-white/5 overflow-hidden flex items-center justify-center min-h-[16rem]">
+                        <div class="absolute inset-0 bg-gradient-to-r from-[#0A0A0A] via-transparent to-[#0A0A0A] pointer-events-none"></div>
+                        
+                        <!-- Connecting workflow UI (Animated in Loop) -->
+                        <div class="relative w-full px-8 flex items-center justify-between z-10">
+                            <!-- Line backdrop -->
+                            <div class="absolute top-1/2 left-0 w-full h-[1px] bg-white/10 -translate-y-1/2"></div>
+                            <!-- Animated line -->
+                            <div class="absolute top-1/2 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-purple-500 to-transparent -translate-y-1/2 opacity-100 animate-[data-flow_2s_linear_infinite] bg-[length:200%_100%]"></div>
+
+                            <!-- Nodes -->
+                            <div class="w-12 h-12 rounded-xl bg-black border border-purple-500/30 flex items-center justify-center relative z-10 shadow-lg animate-[subtle-float_4s_ease-in-out_infinite]">
+                                <iconify-icon icon="solar:document-text-linear" class="text-xl text-slate-400"></iconify-icon>
+                            </div>
+                            
+                            <div class="w-16 h-16 rounded-2xl bg-black border border-purple-500/50 flex items-center justify-center relative z-10 shadow-[0_0_30px_rgba(168,85,247,0.3)] animate-[subtle-float_4s_ease-in-out_1s_infinite]">
+                                <div class="absolute inset-0 rounded-2xl border border-purple-400/50 animate-[ping_2s_cubic-bezier(0,0,0.2,1)_infinite] opacity-100"></div>
+                                <iconify-icon icon="solar:settings-linear" class="text-2xl text-purple-400"></iconify-icon>
+                            </div>
+
+                            <div class="w-12 h-12 rounded-xl bg-black border border-purple-500/30 flex items-center justify-center relative z-10 shadow-lg animate-[subtle-float_4s_ease-in-out_2s_infinite]">
+                                <iconify-icon icon="solar:check-circle-linear" class="text-xl text-slate-400"></iconify-icon>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Inteligência Artificial (Alto) -->
+                <div class="reveal delay-200 lg:col-span-1 lg:row-span-2 rounded-2xl bg-[#0A0A0A] border border-white/5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] hover:bg-[#0F0F12] hover:border-purple-400/30 hover:shadow-[0_0_40px_rgba(168,85,247,0.1)] transition-all duration-500 group relative overflow-hidden flex flex-col min-h-[24rem]">
+                    <div class="absolute inset-0 bg-gradient-to-t from-purple-500/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none z-0"></div>
+                    
+                    <!-- Graphic Area -->
+                    <div class="flex-grow bg-grid-pattern relative overflow-hidden flex flex-col items-center justify-center p-8">
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#0A0A0A_70%)] pointer-events-none"></div>
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-purple-500/20 rounded-full blur-[40px] animate-[pulse-slow_4s_ease-in-out_infinite] pointer-events-none z-0"></div>
+                        
+                        <!-- AI Core UI (Animated in Loop) -->
+                        <div class="w-full max-w-[16rem] bg-black/80 backdrop-blur-md border border-white/10 rounded-xl p-5 shadow-2xl relative z-10 animate-[subtle-float_5s_ease-in-out_infinite]">
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-2 h-2 rounded-full bg-purple-500 shadow-[0_0_10px_rgba(168,85,247,0.8)] animate-[pulse-slow_2s_infinite]"></div>
+                                    <span class="text-xs font-normal text-slate-400 tracking-wider">AI ENGINE</span>
+                                </div>
+                                <iconify-icon icon="solar:magic-stick-3-linear" class="text-lg text-purple-400"></iconify-icon>
+                            </div>
+                            
+                            <div class="space-y-5">
+                                <div class="space-y-2">
+                                    <div class="flex justify-between text-xs font-light text-slate-500">
+                                        <span>Análise Vetorial</span>
+                                        <span class="text-white font-normal">98%</span>
+                                    </div>
+                                    <div class="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+                                        <div class="h-full w-[98%] bg-purple-500 rounded-full relative">
+                                            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full animate-[shimmer_1.5s_infinite]"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="flex justify-between text-xs font-light text-slate-500">
+                                        <span>Machine Learning</span>
+                                        <span class="text-white font-normal">82%</span>
+                                    </div>
+                                    <div class="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+                                        <div class="h-full w-[82%] bg-purple-400 rounded-full relative">
+                                            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full animate-[shimmer_2s_infinite_0.5s]"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="flex justify-between text-xs font-light text-slate-500">
+                                        <span>Processamento</span>
+                                        <span class="text-slate-300 font-normal animate-pulse">Ativo</span>
+                                    </div>
+                                    <div class="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+                                        <div class="h-full w-[45%] bg-slate-400 rounded-full relative">
+                                            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full animate-[shimmer_2.5s_infinite_1s]"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content Area -->
+                    <div class="p-8 border-t border-white/5 relative z-10 bg-[#0A0A0A]">
+                        <h3 class="text-2xl font-normal tracking-tight text-white mb-3 group-hover:text-purple-300 transition-colors duration-300">Inteligência Artificial Aplicada</h3>
+                        <p class="text-base text-slate-400 font-light leading-relaxed">IA não precisa ser complicada. Usamos inteligência artificial para analisar dados em tempo real, prever demandas e gerar insights que facilitam suas decisões corporativas.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Sistemas Sob Medida (Largo) -->
+                <div class="reveal delay-300 lg:col-span-2 rounded-2xl bg-[#0A0A0A] border border-white/5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] hover:bg-[#0F0F12] hover:border-purple-400/30 hover:shadow-[0_0_40px_rgba(168,85,247,0.1)] transition-all duration-500 group relative overflow-hidden flex flex-col md:flex-row-reverse min-h-[20rem]">
+                    <div class="absolute inset-0 bg-gradient-to-bl from-purple-500/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none z-0"></div>
+                    
+                    <!-- Content Area -->
+                    <div class="p-8 relative z-10 flex flex-col justify-center w-full md:w-1/2">
+                        <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 group-hover:border-purple-400/50 group-hover:text-purple-400 transition-colors duration-300 shadow-sm">
+                            <iconify-icon icon="solar:widget-add-linear" class="text-xl text-slate-300 group-hover:text-purple-400"></iconify-icon>
+                        </div>
+                        <h3 class="text-2xl font-normal tracking-tight text-white mb-3 group-hover:text-purple-300 transition-colors duration-300">Sistemas Sob Medida</h3>
+                        <p class="text-base text-slate-400 font-light leading-relaxed">Cada empresa tem suas particularidades. Desenvolvemos plataformas e infraestruturas SaaS escaláveis que se adaptam exatamente ao seu fluxo de trabalho, não o contrário.</p>
+                    </div>
+
+                    <!-- Graphic Area -->
+                    <div class="w-full md:w-1/2 bg-grid-pattern relative border-t md:border-t-0 md:border-r border-white/5 overflow-hidden flex items-center justify-center min-h-[16rem]">
+                        <div class="absolute inset-0 bg-gradient-to-l from-[#0A0A0A] via-transparent to-[#0A0A0A] pointer-events-none"></div>
+                        
+                        <!-- Modular Stack UI (Animated in Loop) -->
+                        <div class="relative z-10 flex flex-col items-center justify-center w-full max-w-[14rem] pb-2 pt-4">
+                            <!-- Card Stack 1 -->
+                            <div class="w-full bg-black/90 backdrop-blur-md border border-purple-500/30 rounded-lg p-3 flex items-center gap-3 shadow-[0_10px_30px_rgba(168,85,247,0.1)] relative z-30 animate-[subtle-float_4s_ease-in-out_infinite]">
+                                <div class="w-8 h-8 rounded bg-purple-500/10 border border-purple-500/30 flex items-center justify-center shrink-0">
+                                    <iconify-icon icon="solar:wallet-linear" class="text-lg text-purple-400"></iconify-icon>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="h-1.5 w-1/2 bg-purple-400/50 rounded-full mb-1.5"></div>
+                                    <div class="h-1.5 w-3/4 bg-white/10 rounded-full"></div>
+                                </div>
+                            </div>
+                            <!-- Card Stack 2 -->
+                            <div class="w-[90%] bg-black/80 backdrop-blur-md border border-white/10 rounded-lg p-3 flex items-center gap-3 shadow-lg relative z-20 opacity-80 -mt-3 animate-[subtle-float_4s_ease-in-out_0.5s_infinite]">
+                                <div class="w-8 h-8 rounded bg-white/5 flex items-center justify-center shrink-0">
+                                    <iconify-icon icon="solar:users-group-rounded-linear" class="text-lg text-slate-400"></iconify-icon>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="h-1.5 w-2/3 bg-white/20 rounded-full mb-1.5"></div>
+                                    <div class="h-1.5 w-1/2 bg-white/5 rounded-full"></div>
+                                </div>
+                            </div>
+                            <!-- Card Stack 3 -->
+                            <div class="w-[80%] bg-black/60 backdrop-blur-md border border-white/5 rounded-lg p-3 flex items-center gap-3 shadow-sm relative z-10 opacity-50 -mt-3 animate-[subtle-float_4s_ease-in-out_1s_infinite]">
+                                <div class="w-8 h-8 rounded bg-white/5 flex items-center justify-center shrink-0">
+                                    <iconify-icon icon="solar:box-linear" class="text-lg text-slate-500"></iconify-icon>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="h-1.5 w-3/4 bg-white/10 rounded-full mb-1.5"></div>
+                                    <div class="h-1.5 w-1/3 bg-white/5 rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Services / Como Funciona Section -->
+    <section id="servicos" class="relative z-10 py-32 border-t border-white/5 bg-black overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[30rem] h-[30rem] bg-purple-600/5 rounded-full blur-[100px] pointer-events-none z-0"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row gap-16">
+                <div class="w-full md:w-1/3 reveal">
+                    <p class="text-sm font-normal text-slate-500 uppercase tracking-widest mb-4 drop-shadow-[0_0_10px_rgba(168,85,247,0.1)]">Como Funciona</p>
+                    <h2 class="text-4xl font-normal tracking-tight text-white mb-4 drop-shadow-[0_0_15px_rgba(168,85,247,0.15)]">Do problema à solução,<br>sem enrolação.</h2>
+                    <p class="text-lg font-light text-slate-400">Nosso processo é direto. Entendemos sua operação, construímos a solução certa e acompanhamos os resultados.</p>
+                </div>
+                
+                <div class="w-full md:w-2/3 grid grid-cols-1 gap-4">
+                    <!-- Service 1 -->
+                    <div class="reveal delay-100 p-6 rounded-xl border border-white/5 bg-white/[0.01] hover:bg-purple-400/5 hover:border-purple-400/50 hover:shadow-[0_0_30px_rgba(168,85,247,0.1)] transition-all duration-300 flex items-start gap-6 group">
+                        <div class="text-base font-normal text-slate-500 mt-0.5 group-hover:text-purple-400 group-hover:drop-shadow-[0_0_10px_rgba(168,85,247,0.6)] transition-all duration-300">01</div>
+                        <div>
+                            <h4 class="text-xl font-normal tracking-tight text-white mb-2 group-hover:text-purple-300 transition-colors duration-300">Diagnóstico</h4>
+                            <p class="text-base text-slate-400 font-light leading-relaxed">Conversamos com sua equipe para mapear os gargalos, entender os processos e identificar onde a tecnologia pode gerar mais impacto.</p>
+                        </div>
+                    </div>
+                    <!-- Service 2 -->
+                    <div class="reveal delay-200 p-6 rounded-xl border border-white/5 bg-white/[0.01] hover:bg-purple-400/5 hover:border-purple-400/50 hover:shadow-[0_0_30px_rgba(168,85,247,0.1)] transition-all duration-300 flex items-start gap-6 group">
+                        <div class="text-base font-normal text-slate-500 mt-0.5 group-hover:text-purple-400 group-hover:drop-shadow-[0_0_10px_rgba(168,85,247,0.6)] transition-all duration-300">02</div>
+                        <div>
+                            <h4 class="text-xl font-normal tracking-tight text-white mb-2 group-hover:text-purple-300 transition-colors duration-300">Desenvolvimento</h4>
+                            <p class="text-base text-slate-400 font-light leading-relaxed">Construímos a solução de forma iterativa, com entregas frequentes e validação constante. Você acompanha cada etapa da evolução.</p>
+                        </div>
+                    </div>
+                    <!-- Service 3 -->
+                    <div class="reveal delay-300 p-6 rounded-xl border border-white/5 bg-white/[0.01] hover:bg-purple-400/5 hover:border-purple-400/50 hover:shadow-[0_0_30px_rgba(168,85,247,0.1)] transition-all duration-300 flex items-start gap-6 group">
+                        <div class="text-base font-normal text-slate-500 mt-0.5 group-hover:text-purple-400 group-hover:drop-shadow-[0_0_10px_rgba(168,85,247,0.6)] transition-all duration-300">03</div>
+                        <div>
+                            <h4 class="text-xl font-normal tracking-tight text-white mb-2 group-hover:text-purple-300 transition-colors duration-300">Operação e Evolução</h4>
+                            <p class="text-base text-slate-400 font-light leading-relaxed">Após a entrega, seguimos junto. Monitoramos performance, aplicamos melhorias e garantimos que a solução continue gerando valor.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section id="contato" class="relative z-10 py-32 border-t border-white/5 bg-black overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(168,85,247,0.15),transparent_60%)] pointer-events-none z-0"></div>
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[40rem] h-[20rem] bg-purple-500/10 blur-[80px] pointer-events-none rounded-full z-0"></div>
+        
+        <div class="max-w-3xl mx-auto px-6 text-center relative z-10 reveal">
+            <h2 class="text-5xl font-normal tracking-tight text-white mb-6 drop-shadow-[0_0_20px_rgba(168,85,247,0.2)]">A solução que sua empresa precisa começa aqui.</h2>
+            <p class="text-xl text-slate-400 font-light mb-10">Converse com nosso time e descubra como a Phantsoft<br class="hidden sm:block"> pode transformar a operação da sua empresa.</p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button class="w-full sm:w-auto px-8 py-3.5 rounded-full text-base font-normal text-black bg-white hover:bg-purple-400 transition-all duration-300 shadow-[0_0_20px_rgba(168,85,247,0.15)] hover:shadow-[0_0_40px_rgba(168,85,247,0.5)]">
+                    Agendar Demonstração
+                </button>
+                <button class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-transparent text-white text-base font-light border border-white/10 hover:border-purple-400 hover:text-purple-400 hover:bg-purple-400/10 hover:shadow-[0_0_25px_rgba(168,85,247,0.2)] transition-all duration-300 flex items-center justify-center gap-2">
+                    Falar com o Time
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="rodape" class="relative z-10 border-t border-white/5 bg-black pt-16 pb-8 reveal">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8 mb-16">
+                
+                <!-- Brand Info -->
+                <div class="col-span-2 group cursor-pointer w-max">
+                    <div class="flex items-center mb-4">
+                        <img src="assets/logo_phant.svg" alt="Phantsoft" class="h-8 w-auto group-hover:drop-shadow-[0_0_10px_rgba(168,85,247,0.3)] transition-all duration-300">
+                    </div>
+                    <p class="text-base text-slate-500 font-light leading-relaxed mb-6 max-w-xs">
+                        Tecnologia inteligente para empresas<br>
+                        que querem crescer com eficiência.
+                    </p>
+                </div>
+
+                <!-- Links 1 -->
+                <div>
+                    <h4 class="text-base font-normal text-white mb-4">Produto</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-base font-light text-slate-500 hover:text-purple-400 hover:drop-shadow-[0_0_8px_rgba(168,85,247,0.4)] transition-all duration-300">Funcionalidades</a></li>
+                        <li><a href="#" class="text-base font-light text-slate-500 hover:text-purple-400 hover:drop-shadow-[0_0_8px_rgba(168,85,247,0.4)] transition-all duration-300">Integrações</a></li>
+                        <li><a href="#" class="text-base font-light text-slate-500 hover:text-purple-400 hover:drop-shadow-[0_0_8px_rgba(168,85,247,0.4)] transition-all duration-300">Preços</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links 2 -->
+                <div>
+                    <h4 class="text-base font-normal text-white mb-4">Empresa</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-base font-light text-slate-500 hover:text-purple-400 hover:drop-shadow-[0_0_8px_rgba(168,85,247,0.4)] transition-all duration-300">Sobre Nós</a></li>
+                        <li><a href="#" class="text-base font-light text-slate-500 hover:text-purple-400 hover:drop-shadow-[0_0_8px_rgba(168,85,247,0.4)] transition-all duration-300">Blog</a></li>
+                        <li><a href="#" class="text-base font-light text-slate-500 hover:text-purple-400 hover:drop-shadow-[0_0_8px_rgba(168,85,247,0.4)] transition-all duration-300">Contato</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links 3 -->
+                <div>
+                    <h4 class="text-base font-normal text-white mb-4">Legal</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-base font-light text-slate-500 hover:text-purple-400 hover:drop-shadow-[0_0_8px_rgba(168,85,247,0.4)] transition-all duration-300">Privacidade</a></li>
+                        <li><a href="#" class="text-base font-light text-slate-500 hover:text-purple-400 hover:drop-shadow-[0_0_8px_rgba(168,85,247,0.4)] transition-all duration-300">Termos</a></li>
+                        <li><a href="#" class="text-base font-light text-slate-500 hover:text-purple-400 hover:drop-shadow-[0_0_8px_rgba(168,85,247,0.4)] transition-all duration-300">Segurança</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-base font-light text-slate-600">
+                    &copy; 2025 Phantsoft. Todos os direitos reservados.
+                </p>
+                <div class="flex items-center gap-4 text-slate-500">
+                    <a href="#" class="hover:text-purple-400 hover:drop-shadow-[0_0_10px_rgba(168,85,247,0.5)] transition-all duration-300">
+                        <iconify-icon icon="solar:hashtag-linear" class="text-xl"></iconify-icon>
+                    </a>
+                    <a href="#" class="hover:text-purple-400 hover:drop-shadow-[0_0_10px_rgba(168,85,247,0.5)] transition-all duration-300">
+                        <iconify-icon icon="solar:code-linear" class="text-xl"></iconify-icon>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
